@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Вкусно — рецепты с душой</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --pink:       #FF7BAC;
+      --pink-light: #FFD6E7;
+      --pink-pale:  #FFF0F5;
+      --blue:       #5BB8E8;
+      --blue-light: #B8E0F5;
+      --blue-pale:  #EDF7FD;
+      --navy:       #1A1A2E;
+      --gray:       #6B7280;
+      --gray-light: #F3F4F6;
+      --white:      #FFFFFF;
+      --card-bg:    #FDFAFF;
+      --radius-sm:  10px;
+      --radius-md:  18px;
+      --radius-lg:  28px;
+      --shadow-card: 0 4px 24px rgba(90, 50, 120, 0.08);
+      --shadow-hover: 0 16px 48px rgba(255, 123, 172, 0.22);
+      --transition: 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--pink-pale);
+      color: var(--navy);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 240, 245, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--pink-light);
+      padding: 0 5vw;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 240px;
+      padding: 9px 16px 9px 40px;
+      border-radius: 50px;
+      border: 1.5px solid var(--pink-light);
+      background: var(--white);
+      font-size: 0.88rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      transition: border-color 0.2s, box-shadow 0.2s, width 0.3s;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 123, 172, 0.15);
+      width: 280px;
+    }
+    .search-input::placeholder { color: #aaa; }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      width: 17px;
+      height: 17px;
+      color: var(--gray);
+      pointer-events: none;
+    }
+    .btn-fav {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--pink-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-fav:hover { background: var(--pink-pale); transform: scale(1.1); }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      max-width: 1200px;
+      margin: 48px auto 0;
+      padding: 0 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-text { }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 16px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--pink);
+      border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--pink);
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 13px 28px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--pink), #e85fa0);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 24px rgba(255, 123, 172, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(255, 123, 172, 0.5); }
+    .btn-secondary {
+      padding: 13px 28px;
+      border-radius: 50px;
+      background: var(--white);
+      border: 1.5px solid var(--blue-light);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: var(--blue-pale); border-color: var(--blue); }
+
+    .hero-visual {
+      position: relative;
+      height: 420px;
+    }
+    .hero-blob {
+      position: absolute;
+      inset: 0;
+      border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+      background: linear-gradient(135deg, var(--pink-light), var(--blue-light));
+      animation: morph 8s ease-in-out infinite;
+    }
+    @keyframes morph {
+      0%,100% { border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%; }
+      33%      { border-radius: 55% 45% 40% 60% / 60% 55% 45% 40%; }
+      66%      { border-radius: 45% 55% 60% 40% / 40% 60% 55% 45%; }
+    }
+    .hero-cards-float {
+      position: absolute;
+      inset: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      padding: 12px;
+    }
+    .hero-mini-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      position: relative;
+      transition: transform 0.4s;
+    }
+    .hero-mini-card:hover { transform: scale(1.04); }
+    .hero-mini-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-mini-label {
+      position: absolute;
+      bottom: 8px; left: 8px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .hero-stat-badge {
+      position: absolute;
+      top: -12px; right: -12px;
+      background: var(--white);
+      border-radius: 50px;
+      padding: 8px 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      z-index: 2;
+    }
+    .hero-stat-badge span { color: var(--pink); }
+
+    /* ── CATEGORIES ─────────────────────────────────────────── */
+    .section { max-width: 1200px; margin: 0 auto; padding: 56px 5vw 0; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .section-title span { color: var(--pink); }
+
+    .categories-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cat-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      border: 1.5px solid var(--pink-light);
+      background: var(--white);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .cat-chip:hover, .cat-chip.active {
+      background: linear-gradient(135deg, var(--pink), #e85fa0);
+      border-color: transparent;
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(255, 123, 172, 0.35);
+      transform: translateY(-2px);
+    }
+    .cat-chip .cat-emoji { font-size: 1rem; }
+
+    /* ── RECIPE GRID ─────────────────────────────────────────── */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    /* ── RECIPE CARD ─────────────────────────────────────────── */
+    .recipe-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 123, 172, 0.08);
+      will-change: transform;
+    }
+    .recipe-card:hover {
+      transform: translateY(-8px) rotate(-0.4deg);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .card-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .recipe-card:hover .card-img { transform: scale(1.06); }
+
+    /* shimmer overlay */
+    .card-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 123, 172, 0.12) 0%,
+        rgba(91, 184, 232, 0.12) 100%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .recipe-card:hover .card-img-wrap::after { opacity: 1; }
+
+    .card-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .card-like {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      transition: transform 0.2s;
+      border: none;
+    }
+    .card-like:hover { transform: scale(1.2); }
+    .card-like.liked { background: var(--pink); }
+    .card-like.liked::after { filter: none; }
+
+    .card-body {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-category {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.6;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+    .meta-icon {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+    }
+    .meta-item.time { color: var(--pink); font-weight: 600; }
+    .meta-item.difficulty { color: var(--blue); }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn-more {
+      flex: 1;
+      padding: 11px 0;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--pink), #e85fa0);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-align: center;
+      transition: box-shadow 0.2s, transform 0.2s;
+      box-shadow: 0 4px 14px rgba(255, 123, 172, 0.3);
+    }
+    .btn-more:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(255, 123, 172, 0.45);
+    }
+    .card-rating {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #F5A623;
+    }
+
+    /* ── LOADING SKELETON ───────────────────────────────────── */
+    @keyframes shimmer {
+      0%   { background-position: -600px 0; }
+      100% { background-position: 600px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #f0e8f0 25%, #fceef4 50%, #f0e8f0 75%);
+      background-size: 600px 100%;
+      animation: shimmer 1.4s infinite linear;
+      border-radius: 8px;
+    }
+
+    /* ── MODAL ──────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 46, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 24px 72px rgba(0,0,0,0.2);
+    }
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+    .modal-body { padding: 28px 32px 36px; }
+    .modal-category {
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 8px;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .modal-meta {
+      display: flex; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f0eaf4;
+    }
+    .modal-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+    .modal-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      margin-top: 24px;
+    }
+    .ingredients-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .ingredients-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      padding: 8px 12px;
+      background: var(--pink-pale);
+      border-radius: var(--radius-sm);
+    }
+    .ingredients-list li::before {
+      content: '•';
+      color: var(--pink);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .steps-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--navy);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), #e85fa0);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      transition: transform 0.2s;
+      z-index: 10;
+    }
+    .modal-close:hover { transform: scale(1.1) rotate(90deg); }
+    .modal-wrap { position: relative; }
+
+    /* ── NO RESULTS ──────────────────────────────────────────── */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+    }
+    .no-results-emoji { font-size: 3rem; margin-bottom: 12px; }
+    .no-results h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .no-results p { color: var(--gray); font-size: 0.9rem; }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    .footer {
+      margin-top: 80px;
+      background: var(--navy);
+      padding: 48px 5vw;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+    .footer p { font-size: 0.85rem; line-height: 1.7; }
+    .footer-heart { color: var(--pink); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+        margin-top: 32px;
+      }
+      .hero-desc { margin: 0 auto 32px; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { height: 300px; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner { height: 58px; }
+      .logo { font-size: 1.3rem; }
+      .search-input { width: 140px; font-size: 0.8rem; }
+      .search-input:focus { width: 160px; }
+      .recipes-grid { grid-template-columns: 1fr; gap: 20px; }
+      .section { padding-top: 40px; }
+      .ingredients-list { grid-template-columns: 1fr; }
+      .modal-body { padding: 20px 20px 28px; }
+      .modal-title { font-size: 1.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-blob { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="logo" href="#">Вкусно ✦</a>
+      <div class="nav-right">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="8.5" cy="8.5" r="5.5"/><path d="M15 15l-3-3"/>
+          </svg>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Найти рецепт…"
+            aria-label="Поиск рецептов"
+          />
+        </div>
+        <button class="btn-fav" id="favToggle" aria-label="Избранное" title="Избранное">❤️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <header>
+    <div class="hero">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Рецепты с душой</div>
+        <h1>Готовь <em>вкусно</em><br/>каждый день</h1>
+        <p class="hero-desc">
+          Сотни проверенных рецептов от завтрака до праздничного ужина.
+          Простые ингредиенты — восхитительный результат.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('recipesSection').scrollIntoView({behavior:'smooth'})">
+            Смотреть рецепты
+          </button>
+          <button class="btn-secondary" onclick="filterByCategory('Десерты')">
+            🍰 Десерты
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-blob"></div>
+        <div class="hero-cards-float" id="heroCards"></div>
+        <div class="hero-stat-badge"><span>120+</span> рецептов</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main>
+    <!-- Categories -->
+    <section class="section" aria-label="Категории">
+      <h2 class="section-title">Категории <span>блюд</span></h2>
+      <div class="categories-row" id="categoriesRow" role="list"></div>
+    </section>
+
+    <!-- Recipes -->
+    <section class="section" id="recipesSection" aria-label="Рецепты" style="padding-bottom: 60px;">
+      <h2 class="section-title" id="recipesTitle">Все <span>рецепты</span></h2>
+      <div class="recipes-grid" id="recipesGrid" role="list"></div>
+    </section>
+  </main>
+
+  <!-- ── MODAL ── -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Рецепт">
+    <div class="modal-wrap">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      <div class="modal" id="modal">
+        <img class="modal-img" id="modalImg" src="" alt="" />
+        <div class="modal-body">
+          <div class="modal-category" id="modalCategory"></div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-meta" id="modalMeta"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="modal-section-title">Ингредиенты</div>
+          <ul class="ingredients-list" id="modalIngredients"></ul>
+          <div class="modal-section-title">Приготовление</div>
+          <ol class="steps-list" id="modalSteps"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-logo">Вкусно ✦</div>
+    <p>Сделано с <span class="footer-heart">♥</span> для тех, кто любит готовить.<br/>
+    Изображения предоставлены <a href="https://unsplash.com" style="color: var(--blue)">Unsplash</a>.</p>
+  </footer>
+
+  <script>
+  /* ════════════════════════════════════════════════════════════
+     DATA
+  ════════════════════════════════════════════════════════════ */
+  const RECIPES = [
+    {
+      id: 1,
+      title: "Классическая карбонара",
+      category: "Паста",
+      emoji: "🍝",
+      desc: "Нежная паста с соусом из яиц, пармезана и гуанчале. Настоящий вкус Рима в вашей тарелке — без сливок, только оригинальный рецепт.",
+      time: "20 мин",
+      difficulty: "Средний",
+      servings: 2,
+      rating: 4.9,
+      unsplashQuery: "pasta carbonara",
+      ingredients: ["200 г спагетти", "100 г гуанчале", "2 яйца + 1 желток", "50 г пармезана", "50 г пекорино", "Чёрный перец", "Соль"],
+      steps: ["Сварите спагетти до состояния аль денте в подсоленной воде.", "Обжарьте гуанчале до золотистого цвета на сухой сковороде.", "Смешайте яйца, тёртый пармезан и пекорино, добавьте перец.", "Слейте пасту, оставив стакан воды для варки.", "Снимите с огня, добавьте пасту к гуанчале, влейте яичную смесь. Перемешивайте быстро, постепенно добавляя воду.", "Подавайте сразу с тёртым пармезаном и свежемолотым перцем."]
+    },
+    {
+      id: 2,
+      title: "Медовый тирамису",
+      category: "Десерты",
+      emoji: "🍰",
+      desc: "Воздушный итальянский десерт с маскарпоне, кофейной пропиткой и ароматом ванили. Готовится без выпечки за 30 минут.",
+      time: "30 мин",
+      difficulty: "Лёгкий",
+      servings: 6,
+      rating: 5.0,
+      unsplashQuery: "tiramisu dessert",
+      ingredients: ["500 г маскарпоне", "4 яйца", "100 г сахара", "250 мл крепкого кофе", "200 г савоярди", "2 ст. л. какао", "1 ч. л. ванили"],
+      steps: ["Отделите белки от желтков. Желтки взбейте с сахаром добела.", "Добавьте маскарпоне к желткам и аккуратно перемешайте.", "Белки взбейте в крепкую пену и введите в крем.", "Окунайте савоярди в остывший кофе на 1–2 секунды.", "Выложите слой печенья, затем слой крема. Повторите.", "Посыпьте какао и уберите в холодильник на 4+ часов."]
+    },
+    {
+      id: 3,
+      title: "Борщ по-украински",
+      category: "Супы",
+      emoji: "🍲",
+      desc: "Насыщенный красный борщ с говядиной, свёклой, квашеной капустой и сметаной. Семейный рецепт, который согревает душу.",
+      time: "1.5 ч",
+      difficulty: "Средний",
+      servings: 6,
+      rating: 4.8,
+      unsplashQuery: "borscht red soup",
+      ingredients: ["500 г говядины", "300 г свёклы", "300 г картофеля", "200 г капусты", "2 морковки", "1 луковица", "3 ст. л. томатной пасты", "Сметана", "Зелень"],
+      steps: ["Сварите бульон из говядины на медленном огне 1 час.", "Свёклу натрите и обжарьте с томатной пастой 10 минут.", "Добавьте морковь, лук в бульон, варите 10 мин.", "Положите картофель и варите ещё 10 минут.", "Добавьте капусту и свёклу, варите 5–7 минут.", "Подавайте со сметаной, чесноком и свежим хлебом."]
+    },
+    {
+      id: 4,
+      title: "Банановые панкейки",
+      category: "Завтраки",
+      emoji: "🥞",
+      desc: "Пышные панкейки с бананом всего из 3 ингредиентов. Идеальный завтрак для всей семьи — без муки, полезно и вкусно.",
+      time: "15 мин",
+      difficulty: "Лёгкий",
+      servings: 2,
+      rating: 4.7,
+      unsplashQuery: "banana pancakes breakfast",
+      ingredients: ["2 спелых банана", "2 яйца", "Щепотка соли", "Корица по вкусу", "Масло для жарки", "Ягоды для подачи", "Мёд"],
+      steps: ["Разомните бананы вилкой до однородной массы.", "Добавьте яйца, соль, корицу и хорошо перемешайте.", "Разогрейте сковороду с маслом на среднем огне.", "Выкладывайте тесто ложкой, жарьте 2 мин с каждой стороны.", "Подавайте со свежими ягодами и мёдом."]
+    },
+    {
+      id: 5,
+      title: "Греческий салат",
+      category: "Салаты",
+      emoji: "🥗",
+      desc: "Свежий средиземноморский салат с сочными помидорами, хрустящим огурцом, маслинами и нежным сыром фета.",
+      time: "10 мин",
+      difficulty: "Лёгкий",
+      servings: 4,
+      rating: 4.6,
+      unsplashQuery: "greek salad feta",
+      ingredients: ["4 помидора", "2 огурца", "1 красная луковица", "200 г сыра фета", "100 г чёрных маслин", "Оливковое масло", "Орегано", "Соль"],
+      steps: ["Нарежьте помидоры и огурцы крупными кусочками.", "Лук нарежьте полукольцами, добавьте к овощам.", "Добавьте маслины целиком или нарезанными.", "Раскрошите фету сверху крупными кусками.", "Сбрызните оливковым маслом, посыпьте орегано.", "Лёгкое перемешивание — и сразу к столу!"]
+    },
+    {
+      id: 6,
+      title: "Шоколадный фондан",
+      category: "Десерты",
+      emoji: "🍫",
+      desc: "Тёплый шоколадный кекс с жидкой начинкой внутри. Идеальный десерт для романтического ужина, готовится за 20 минут.",
+      time: "20 мин",
+      difficulty: "Средний",
+      servings: 4,
+      rating: 4.9,
+      unsplashQuery: "chocolate fondant lava cake",
+      ingredients: ["200 г тёмного шоколада", "150 г сливочного масла", "4 яйца + 4 желтка", "100 г сахара", "40 г муки", "Какао для посыпки", "Мороженое для подачи"],
+      steps: ["Растопите шоколад со сливочным маслом на водяной бане.", "Взбейте яйца, желтки и сахар добела.", "Соедините шоколадную массу с яичной.", "Просейте муку и аккуратно вмешайте.", "Разлейте по смазанным и посыпанным какао формочкам.", "Выпекайте при 200°С ровно 12 минут. Подавайте сразу!"]
+    },
+    {
+      id: 7,
+      title: "Куриный суп-пюре",
+      category: "Супы",
+      emoji: "🍵",
+      desc: "Нежный сливочный суп-пюре с курицей и овощами. Согревающее блюдо для холодных вечеров — лёгкое и питательное.",
+      time: "45 мин",
+      difficulty: "Лёгкий",
+      servings: 4,
+      rating: 4.5,
+      unsplashQuery: "cream chicken soup",
+      ingredients: ["500 г куриной грудки", "2 картофеля", "1 морковь", "1 луковица", "200 мл сливок 20%", "Сливочное масло", "Тимьян", "Соль, перец"],
+      steps: ["Отварите курицу, бульон оставьте.", "Обжарьте лук и морковь на масле до мягкости.", "Добавьте картофель и бульон, варите до готовности.", "Добавьте курицу, влейте сливки.", "Пробейте блендером до однородной консистенции.", "Подавайте с гренками и свежей зеленью."]
+    },
+    {
+      id: 8,
+      title: "Авокадо-тост с яйцом",
+      category: "Завтраки",
+      emoji: "🥑",
+      desc: "Модный и полезный завтрак за 10 минут. Хрустящий тост с кремом из авокадо, яйцом пашот и хлопьями чили.",
+      time: "10 мин",
+      difficulty: "Лёгкий",
+      servings: 1,
+      rating: 4.7,
+      unsplashQuery: "avocado toast egg breakfast",
+      ingredients: ["2 ломтика хлеба", "1 спелый авокадо", "2 яйца", "Лимонный сок", "Хлопья чили", "Соль, перец", "Кунжут"],
+      steps: ["Поджарьте хлеб в тостере или на сухой сковороде.", "Разомните авокадо с лимонным соком, солью и перцем.", "Сварите яйца пашот в кипящей воде с уксусом 3 мин.", "Намажьте тост авокадо-кремом.", "Положите яйцо пашот сверху.", "Посыпьте хлопьями чили и кунжутом."]
+    },
+    {
+      id: 9,
+      title: "Пицца маргарита",
+      category: "Основные блюда",
+      emoji: "🍕",
+      desc: "Классическая итальянская пицца с томатным соусом, моцареллой и свежим базиликом на тонком хрустящем тесте.",
+      time: "1 ч",
+      difficulty: "Средний",
+      servings: 4,
+      rating: 4.8,
+      unsplashQuery: "pizza margherita homemade",
+      ingredients: ["300 г муки", "7 г сухих дрожжей", "200 мл тёплой воды", "200 г томатов в соку", "250 г моцареллы", "Свежий базилик", "Оливковое масло", "Соль"],
+      steps: ["Замесите тесто из муки, воды, дрожжей и соли. Оставьте на 30 мин.", "Разогрейте духовку до 250°С с камнем или противнем.", "Раскатайте тесто в тонкий круг.", "Нанесите томатный соус, оставив края.", "Разложите моцареллу кусочками.", "Выпекайте 10–12 минут до золотистых краёв. Добавьте базилик."]
+    },
+    {
+      id: 10,
+      title: "Лимонный тарт",
+      category: "Десерты",
+      emoji: "🍋",
+      desc: "Изысканный французский тарт с нежным лимонным курдом и хрустящим песочным тестом. Баланс кислинки и сладости.",
+      time: "1.5 ч",
+      difficulty: "Сложный",
+      servings: 8,
+      rating: 4.8,
+      unsplashQuery: "lemon tart dessert",
+      ingredients: ["200 г муки", "100 г масла", "3 лимона (сок + цедра)", "4 яйца", "150 г сахара", "80 г масла (для курда)", "2 ст. л. сахарной пудры"],
+      steps: ["Приготовьте песочное тесто: масло + мука + пудра + желток. Охладите 30 мин.", "Выложите тесто в форму, проколите вилкой. Выпекайте вслепую 15 мин при 180°С.", "Сварите курд: лимонный сок + цедра + яйца + сахар на водяной бане.", "Добавьте масло в курд, перемешайте до однородности.", "Вылейте курд в остывшую основу.", "Охладите 2 часа. Украсьте цедрой и сахарной пудрой."]
+    },
+    {
+      id: 11,
+      title: "Цезарь с курицей",
+      category: "Салаты",
+      emoji: "🥗",
+      desc: "Легендарный салат с хрустящим ромэном, сочной куриной грудкой, гренками и фирменным кремовым соусом.",
+      time: "25 мин",
+      difficulty: "Лёгкий",
+      servings: 2,
+      rating: 4.7,
+      unsplashQuery: "caesar salad chicken",
+      ingredients: ["1 куриная грудка", "200 г листьев ромэн", "100 г гренков", "50 г пармезана", "2 ст. л. майонеза", "1 зубчик чеснока", "1 ч. л. лимонного сока", "1 ч. л. вустерского соуса"],
+      steps: ["Обжарьте курицу на гриле, нарежьте слайсами.", "Смешайте майонез, чеснок, лимон и вустерский соус.", "Порвите листья ромэна крупно.", "Заправьте листья соусом.", "Добавьте курицу и гренки.", "Посыпьте тёртым пармезаном и подавайте."]
+    },
+    {
+      id: 12,
+      title: "Манго-смузи боул",
+      category: "Завтраки",
+      emoji: "🥭",
+      desc: "Яркий тропический смузи в миске с манго, бананом и кокосовым молоком. Украсьте топпингами на свой вкус!",
+      time: "10 мин",
+      difficulty: "Лёгкий",
+      servings: 1,
+      rating: 4.6,
+      unsplashQuery: "smoothie bowl mango tropical",
+      ingredients: ["1 спелый манго", "1 банан (замороженный)", "100 мл кокосового молока", "Мюсли", "Свежие ягоды", "Кокосовая стружка", "Семена чиа"],
+      steps: ["Нарежьте манго и банан.", "Пробейте манго, банан и кокосовое молоко в блендере.", "Масса должна быть густой — добавляйте молоко по чуть-чуть.", "Перелейте в миску.", "Выложите сверху мюсли, ягоды, кокос.", "Посыпьте семенами чиа и подавайте немедленно."]
+    },
+  ];
+
+  const CATEGORIES = [
+    { name: "Все", emoji: "✨" },
+    { name: "Завтраки", emoji: "☀️" },
+    { name: "Супы", emoji: "🍲" },
+    { name: "Салаты", emoji: "🥗" },
+    { name: "Паста", emoji: "🍝" },
+    { name: "Основные блюда", emoji: "🍽️" },
+    { name: "Десерты", emoji: "🍰" },
+  ];
+
+  /* ════════════════════════════════════════════════════════════
+     UNSPLASH IMAGES
+  ════════════════════════════════════════════════════════════ */
+  // Curated Unsplash source IDs per recipe for stable, beautiful images
+  const UNSPLASH_SEEDS = {
+    1:  "pasta-carbonara-roman",
+    2:  "tiramisu-coffee-cream",
+    3:  "borscht-red-beet-soup",
+    4:  "pancakes-banana-syrup",
+    5:  "greek-salad-vegetables",
+    6:  "chocolate-fondant-warm",
+    7:  "cream-soup-bowl",
+    8:  "avocado-toast-egg",
+    9:  "pizza-margherita-wood",
+    10: "lemon-tart-french",
+    11: "caesar-salad-romaine",
+    12: "mango-smoothie-bowl",
+  };
+
+  function getImgUrl(recipe, width = 600, height = 420) {
+    const seed = UNSPLASH_SEEDS[recipe.id] || recipe.unsplashQuery.replace(/\s/g, '-');
+    return `https://source.unsplash.com/${width}x${height}/?${encodeURIComponent(recipe.unsplashQuery)}&sig=${recipe.id}`;
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     STATE
+  ════════════════════════════════════════════════════════════ */
+  let activeCategory = "Все";
+  let searchQuery    = "";
+  let favorites      = JSON.parse(localStorage.getItem("vkusno-favs") || "[]");
+  let showFavOnly    = false;
+
+  /* ════════════════════════════════════════════════════════════
+     CATEGORIES RENDER
+  ════════════════════════════════════════════════════════════ */
+  function renderCategories() {
+    const row = document.getElementById("categoriesRow");
+    row.innerHTML = CATEGORIES.map(cat => `
+      <button
+        class="cat-chip ${cat.name === activeCategory ? 'active' : ''}"
+        onclick="filterByCategory('${cat.name}')"
+        role="listitem"
+        aria-pressed="${cat.name === activeCategory}"
+      >
+        <span class="cat-emoji">${cat.emoji}</span> ${cat.name}
+      </button>
+    `).join('');
+  }
+
+  function filterByCategory(name) {
+    activeCategory = name;
+    showFavOnly = false;
+    renderCategories();
+    renderRecipes();
+    document.getElementById("recipesSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     RECIPES RENDER
+  ════════════════════════════════════════════════════════════ */
+  function getFiltered() {
+    return RECIPES.filter(r => {
+      const matchCat  = activeCategory === "Все" || r.category === activeCategory;
+      const matchQ    = searchQuery === "" || r.title.toLowerCase().includes(searchQuery) || r.category.toLowerCase().includes(searchQuery);
+      const matchFav  = !showFavOnly || favorites.includes(r.id);
+      return matchCat && matchQ && matchFav;
+    });
+  }
+
+  function stars(rating) {
+    const full = Math.floor(rating);
+    const half = rating % 1 >= 0.5 ? 1 : 0;
+    return "★".repeat(full) + (half ? "½" : "") + ` ${rating.toFixed(1)}`;
+  }
+
+  function renderRecipes() {
+    const grid = document.getElementById("recipesGrid");
+    const title = document.getElementById("recipesTitle");
+    const filtered = getFiltered();
+
+    if (showFavOnly) {
+      title.innerHTML = 'Избранные <span>рецепты</span>';
+    } else if (activeCategory !== "Все") {
+      title.innerHTML = `${activeCategory} <span>— рецепты</span>`;
+    } else {
+      title.innerHTML = 'Все <span>рецепты</span>';
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="no-results" role="status">
+          <div class="no-results-emoji">🔍</div>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуйте изменить запрос или выбрать другую категорию</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(r => `
+      <article class="recipe-card" role="listitem" tabindex="0" data-id="${r.id}" aria-label="${r.title}">
+        <div class="card-img-wrap">
+          <img
+            class="card-img"
+            src="${getImgUrl(r)}"
+            alt="${r.title}"
+            loading="lazy"
+            onerror="this.src='https://source.unsplash.com/600x420/?food,cooking&sig=${r.id + 50}'"
+          />
+          <div class="card-badge">${r.emoji} ${r.category}</div>
+          <button
+            class="card-like ${favorites.includes(r.id) ? 'liked' : ''}"
+            onclick="toggleFav(event, ${r.id})"
+            aria-label="${favorites.includes(r.id) ? 'Убрать из избранного' : 'В избранное'}"
+          >${favorites.includes(r.id) ? '♥' : '♡'}</button>
+        </div>
+        <div class="card-body">
+          <div class="card-category">${r.category}</div>
+          <div class="card-title">${r.title}</div>
+          <p class="card-desc">${r.desc}</p>
+          <div class="card-meta">
+            <span class="meta-item time">
+              <svg class="meta-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4l2.5 2"/>
+              </svg>
+              ${r.time}
+            </span>
+            <span class="meta-item difficulty">
+              <svg class="meta-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 13 L3 8 L6 5 L8 8 L11 3 L13 9 L13 13"/>
+              </svg>
+              ${r.difficulty}
+            </span>
+            <span class="meta-item">
+              <svg class="meta-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M8 2a3 3 0 100 6 3 3 0 000-6zM2 14c0-3 2.7-5 6-5s6 2 6 5"/>
+              </svg>
+              ${r.servings} порц.
+            </span>
+          </div>
+          <div class="card-footer">
+            <button class="btn-more" onclick="openModal(${r.id})">Подробнее</button>
+            <div class="card-rating" aria-label="Оценка ${r.rating}">
+              ${stars(r.rating)}
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // keyboard nav for cards
+    grid.querySelectorAll('.recipe-card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(+card.dataset.id);
+        }
+      });
+    });
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     HERO MINI CARDS
+  ════════════════════════════════════════════════════════════ */
+  function renderHeroCards() {
+    const picks = [RECIPES[1], RECIPES[5], RECIPES[3], RECIPES[8]];
+    const heroCards = document.getElementById("heroCards");
+    heroCards.innerHTML = picks.map(r => `
+      <div class="hero-mini-card" onclick="openModal(${r.id})" role="button" tabindex="0" aria-label="${r.title}">
+        <img
+          src="${getImgUrl(r, 300, 200)}"
+          alt="${r.title}"
+          loading="lazy"
+          onerror="this.src='https://source.unsplash.com/300x200/?food&sig=${r.id + 100}'"
+        />
+        <div class="hero-mini-label">${r.emoji} ${r.title}</div>
+      </div>
+    `).join('');
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     MODAL
+  ════════════════════════════════════════════════════════════ */
+  function openModal(id) {
+    const r = RECIPES.find(x => x.id === id);
+    if (!r) return;
+
+    document.getElementById("modalImg").src = getImgUrl(r, 680, 280);
+    document.getElementById("modalImg").alt = r.title;
+    document.getElementById("modalCategory").textContent = `${r.emoji} ${r.category}`;
+    document.getElementById("modalTitle").textContent = r.title;
+    document.getElementById("modalDesc").textContent = r.desc;
+    document.getElementById("modalMeta").innerHTML = `
+      <span class="meta-item time">
+        <svg class="meta-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4l2.5 2"/>
+        </svg>
+        ${r.time}
+      </span>
+      <span class="meta-item difficulty">
+        <svg class="meta-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 13 L3 8 L6 5 L8 8 L11 3 L13 9 L13 13"/>
+        </svg>
+        ${r.difficulty}
+      </span>
+      <span class="meta-item">👥 ${r.servings} порции</span>
+      <span class="card-rating">★ ${r.rating}</span>
+    `;
+    document.getElementById("modalIngredients").innerHTML =
+      r.ingredients.map(i => `<li>${i}</li>`).join('');
+    document.getElementById("modalSteps").innerHTML =
+      r.steps.map((s, i) => `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`).join('');
+
+    const overlay = document.getElementById("modalOverlay");
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+
+    // focus trap
+    document.getElementById("modalClose").focus();
+  }
+
+  function closeModal() {
+    document.getElementById("modalOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  document.getElementById("modalOverlay").addEventListener("click", e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  /* ════════════════════════════════════════════════════════════
+     FAVORITES
+  ════════════════════════════════════════════════════════════ */
+  function toggleFav(e, id) {
+    e.stopPropagation();
+    const idx = favorites.indexOf(id);
+    if (idx === -1) favorites.push(id);
+    else favorites.splice(idx, 1);
+    localStorage.setItem("vkusno-favs", JSON.stringify(favorites));
+    renderRecipes();
+  }
+
+  document.getElementById("favToggle").addEventListener("click", () => {
+    showFavOnly = !showFavOnly;
+    activeCategory = "Все";
+    if (showFavOnly) {
+      document.getElementById("favToggle").style.background = "var(--pink)";
+    } else {
+      document.getElementById("favToggle").style.background = "";
+    }
+    renderCategories();
+    renderRecipes();
+    document.getElementById("recipesSection").scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* ════════════════════════════════════════════════════════════
+     SEARCH
+  ════════════════════════════════════════════════════════════ */
+  let searchTimer;
+  document.getElementById("searchInput").addEventListener("input", e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      activeCategory = "Все";
+      showFavOnly = false;
+      renderCategories();
+      renderRecipes();
+    }, 250);
+  });
+
+  /* ════════════════════════════════════════════════════════════
+     INIT
+  ════════════════════════════════════════════════════════════ */
+  renderHeroCards();
+  renderCategories();
+  renderRecipes();
+  </script>
+</body>
+</html>
